@@ -2,18 +2,16 @@
 const output = document.getElementById("output");
 
 function createPromise(name) {
-  const delay = Math.random() * 1900 + 1000; // Random delay between 1s and 2.9s
+  const delay = Math.random() * 2000 + 1000; // Random delay between 1s and 3s
   const start = performance.now();
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      const timeTaken = ((performance.now() - start) / 1000).toFixed(3);
+      const timeTaken = Number(((performance.now() - start) / 1000).toFixed(3));
       resolve({ name, timeTaken });
     }, delay);
   });
 }
-
-const totalStart = performance.now();
 
 const promises = [
   createPromise("Promise 1"),
@@ -22,20 +20,19 @@ const promises = [
 ];
 
 Promise.all(promises).then((results) => {
-  const totalTime = ((performance.now() - totalStart) / 1000).toFixed(3);
-
   output.innerHTML = "";
 
   results.forEach((result) => {
     const row = `<tr>
       <td>${result.name}</td>
-      <td>${result.timeTaken}</td>
+      <td>${result.timeTaken.toFixed(3)}</td>
     </tr>`;
     output.innerHTML += row;
   });
 
+  const maxTime = Math.max(...results.map((r) => r.timeTaken));
   output.innerHTML += `<tr>
     <td>Total</td>
-    <td>${totalTime}</td>
+    <td>${maxTime.toFixed(3)}</td>
   </tr>`;
 });
